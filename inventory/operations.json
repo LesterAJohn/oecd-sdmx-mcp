@@ -1,0 +1,648 @@
+{
+  "title": "OECD SDMX API endpoint inventory",
+  "scope": "Every operation guaranteed by the OECD Data API documentation (last updated 2026-09-17) for the public dissemination space: SDMX API v1 and v2 data queries, v1/v2 dataflow structure queries including the dataflow/all listing, and the content constraint update-detection query. Generic SDMX-REST operations the OECD documentation does not guarantee are recorded as not-required.",
+  "baseUrl": "https://sdmx.oecd.org/public/rest/",
+  "checkedAgainst": [
+    "docs/OECD_Data_API_documentation.txt (official PDF extraction, 2026-09-17)",
+    "docs/oecd-data-api-explainer.md",
+    "docs/oecd-api-best-practices.md",
+    "docs/sdmx-rest-v1.yaml (SDMX-REST v1.5.0 as served by the OECD instance)",
+    "docs/sdmx-rest-v2.yaml (SDMX-REST v2.2.1 as served by the OECD instance)"
+  ],
+  "rateLimit": {
+    "dataDownloadsPerHour": 60,
+    "source": "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html"
+  },
+  "restrictedParameterDataflows": [
+    {
+      "agencyId": "OECD.SDD.TPS",
+      "dataflowId": "DSD_BATIS@DF_BATIS"
+    },
+    {
+      "agencyId": "OECD.ENV.EPI",
+      "dataflowId": "DSD_ECH@EXT_TEMP_P"
+    },
+    {
+      "agencyId": "OECD.STI.PIE",
+      "dataflowId": "DSD_TIM_2023@DF_TIM_2023"
+    },
+    {
+      "agencyId": "OECD.SDD.STES",
+      "dataflowId": "DSD_STES_REVISIONS@DF_STES_REVISIONS"
+    },
+    {
+      "agencyId": "OECD.STI.PIE",
+      "dataflowId": "DSD_TIM_2021@DF_TIM_2021"
+    },
+    {
+      "agencyId": "OECD.SDD.TPS",
+      "dataflowId": "DSD_BIMTS@DF_BIMTS_HS2017_2D"
+    },
+    {
+      "agencyId": "OECD.SDD.TPS",
+      "dataflowId": "DSD_BIMTS@DF_BIMTS_CPA_2_1"
+    },
+    {
+      "agencyId": "OECD.CFE.EDS",
+      "dataflowId": "DSD_LA_EXTREME_TEMP_DDOWN@DF_EXTREME_TEMP_DDOWN"
+    },
+    {
+      "agencyId": "OECD.STI.PIE",
+      "dataflowId": "DSD_TIMBC_2023@DF_TIMBC_2023"
+    },
+    {
+      "agencyId": "OECD.EDU.IMEP",
+      "dataflowId": "DSD_EAG_UOE_FIN@DF_UOE_FIN_INDIC_SOURCE_NATURE"
+    },
+    {
+      "agencyId": "OECD.CFE.EDS",
+      "dataflowId": "DSD_LA_DEMO_POP_AGE_DDOWN@DF_POP_AGE_DDOWN"
+    },
+    {
+      "agencyId": "OECD.SDD.TPS",
+      "dataflowId": "DSD_SDBSBSC_ISIC4@DF_SDBS_ISIC4"
+    }
+  ],
+  "requiredOperationCount": 6,
+  "notRequiredOperationCount": 39,
+  "operations": [
+    {
+      "apiVersion": "v1",
+      "method": "GET",
+      "path": "/data/{agencyId},{dataflowId},{dataflowVersion}/{filter}",
+      "operationId": "getData",
+      "tool": "oecd_v1_get_data",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": true,
+      "restrictedParameters": [
+        "lastNObservations"
+      ],
+      "pathParameters": [
+        {
+          "name": "agencyId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowVersion",
+          "required": false,
+          "default": null,
+          "omitted": "latest version"
+        },
+        {
+          "name": "filter",
+          "required": false,
+          "default": "all",
+          "omitted": null
+        }
+      ],
+      "queryParameters": [
+        "startPeriod",
+        "endPeriod",
+        "lastNObservations",
+        "dimensionAtObservation",
+        "detail",
+        "updatedAfter",
+        "format"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "SDMX API v1 data query for a dataflow with a dot-separated dimension filter.",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf"
+    },
+    {
+      "apiVersion": "v2",
+      "method": "GET",
+      "path": "/v2/data/dataflow/{agencyId}/{dataflowId}/{dataflowVersion}/{filter}",
+      "operationId": "getData",
+      "tool": "oecd_v2_get_data",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": true,
+      "restrictedParameters": [
+        "lastNObservations"
+      ],
+      "pathParameters": [
+        {
+          "name": "agencyId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowVersion",
+          "required": false,
+          "default": "+",
+          "omitted": null
+        },
+        {
+          "name": "filter",
+          "required": false,
+          "default": "*",
+          "omitted": null
+        }
+      ],
+      "queryParameters": [
+        "c[TIME_PERIOD]",
+        "lastNObservations",
+        "dimensionAtObservation",
+        "attributes",
+        "measures",
+        "updatedAfter",
+        "format"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "SDMX API v2 data query; supports reference metadata attributes (attributes=msd).",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf"
+    },
+    {
+      "apiVersion": "v1",
+      "method": "GET",
+      "path": "/dataflow/all",
+      "operationId": "listDataflows",
+      "tool": "oecd_v1_list_dataflows",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": false,
+      "restrictedParameters": [],
+      "pathParameters": [],
+      "queryParameters": [
+        "references",
+        "detail",
+        "format",
+        "formatVersion"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "List every public OECD dataflow (dataset), per the official explainer.",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html"
+    },
+    {
+      "apiVersion": "v1",
+      "method": "GET",
+      "path": "/dataflow/{agencyId}/{dataflowId}/{dataflowVersion}",
+      "operationId": "getDataflow",
+      "tool": "oecd_v1_get_dataflow",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": false,
+      "restrictedParameters": [],
+      "pathParameters": [
+        {
+          "name": "agencyId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowVersion",
+          "required": false,
+          "default": null,
+          "omitted": "latest version"
+        }
+      ],
+      "queryParameters": [
+        "references",
+        "detail",
+        "format",
+        "formatVersion"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "SDMX API v1 structure query; references=all&detail=referencepartial returns the full documented structure (dimensions, codelists, concepts).",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf"
+    },
+    {
+      "apiVersion": "v2",
+      "method": "GET",
+      "path": "/v2/structure/dataflow/{agencyId}/{dataflowId}/{dataflowVersion}",
+      "operationId": "getDataflow",
+      "tool": "oecd_v2_get_dataflow",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": false,
+      "restrictedParameters": [],
+      "pathParameters": [
+        {
+          "name": "agencyId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "dataflowVersion",
+          "required": false,
+          "default": "+",
+          "omitted": null
+        }
+      ],
+      "queryParameters": [
+        "references",
+        "detail"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "SDMX API v2 structure query for a dataflow.",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf"
+    },
+    {
+      "apiVersion": "v1",
+      "method": "GET",
+      "path": "/contentconstraint/{agencyId}/{constraintId}",
+      "operationId": "getContentConstraint",
+      "tool": "oecd_v1_get_content_constraint",
+      "classification": "read-only",
+      "permissions": "None — OECD public dissemination space; an optional Vault-scoped upstream bearer token is attached when configured.",
+      "rateLimited": false,
+      "restrictedParameters": [],
+      "pathParameters": [
+        {
+          "name": "agencyId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        },
+        {
+          "name": "constraintId",
+          "required": true,
+          "default": null,
+          "omitted": null
+        }
+      ],
+      "queryParameters": [
+        "references",
+        "format",
+        "formatVersion"
+      ],
+      "headerParameters": [
+        "Accept",
+        "Accept-Language"
+      ],
+      "behavior": "Content constraint query for dataset update detection: the response carries a ValidFrom timestamp (last update time) and a total observation count annotation. Documented pattern: CR_A_{DATASET_ID}.",
+      "implementationStatus": "complete",
+      "testMapping": "tests/oecd-sdmx.test.js",
+      "source": "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html"
+    }
+  ],
+  "notRequiredOperations": [
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/availableconstraint/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/datastructure/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/codelist/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/conceptscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/categoryscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/categorisation/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/agencyscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/hierarchicalcodelist/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/metadatastructure/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/metadataflow/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/provisionagreement/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/structureset/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/process/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/actualconstraint/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/allowedconstraint/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/attachmentconstraint/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/organisationscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/dataproviderscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/dataconsumerscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/organisationunitscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/transformationscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/rulesetscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/userdefinedoperatorscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/customtypescheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/namepersonalisationscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/namealiasscheme/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/structure/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/schema/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v1.5.0 operation not guaranteed by the OECD Data API documentation. Structural artefacts are retrieved via the guaranteed dataflow structure query with references=all&detail=referencepartial.",
+      "source": "https://sdmx.oecd.org/public/swagger/v1/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/availability/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/schema/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/structure (non-dataflow structureType)/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/structure item queries/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/metadata/structure/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/metadata/metadataflow/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/metadata/metadataset/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/registration/id/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/registration/provider/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v2",
+      "method": "GET",
+      "path": "/v2/registration (context)/…",
+      "status": "not-required",
+      "reason": "Generic SDMX-REST v2.2.1 operation not guaranteed by the OECD Data API documentation; only the v2 data and structure/dataflow syntax is documented as supported. Reference metadata is returned through the guaranteed v2 data query (attributes=msd).",
+      "source": "https://sdmx.oecd.org/public/swagger/v2/sdmx-rest.yaml"
+    },
+    {
+      "version": "v1",
+      "method": "GET",
+      "path": "/data/… (firstNObservations parameter)",
+      "status": "not-required",
+      "reason": "firstNObservations is not listed in the OECD Data API documentation; OECD documents it only as a blocked parameter for very large dataflows (HTTP 413).",
+      "source": "https://www.oecd.org/en/data/insights/data-explainers/2026/03/Restricted-API-parameter.html"
+    }
+  ]
+}
